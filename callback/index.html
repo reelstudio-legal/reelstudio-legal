@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>ReelStudio – Anmeldung</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6}
+a.knopf{display:inline-block;background:#2f80ed;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none}
+textarea{width:100%;height:70px;font-family:monospace}</style></head><body>
+<h2>ReelStudio – Anmeldung</h2>
+<p id="text">Leite an ReelStudio auf deinem PC weiter …</p>
+<p><a class="knopf" id="weiter" href="#">Weiter zu ReelStudio</a></p>
+<div id="handarbeit" style="display:none">
+<p>Falls nichts passiert: Kopiere diese Zeile und gib sie im Terminal ein:</p>
+<textarea id="zeile" readonly></textarea></div>
+<script>
+(function () {
+  var q = window.location.search;
+  var p = new URLSearchParams(q);
+  var ziel = "http://localhost:3455/callback/" + q;
+  document.getElementById("weiter").href = ziel;
+  if (p.get("error")) {
+    document.getElementById("text").textContent = "Anmeldung abgebrochen: " + p.get("error") + " "
+      + (p.get("error_description") || "");
+  }
+  if (p.get("code")) {
+    document.getElementById("zeile").value = '.venv\\Scripts\\python.exe scripts\\plattformen\\tiktok.py code "'
+      + window.location.href + '"';
+    setTimeout(function () { document.getElementById("handarbeit").style.display = "block"; }, 4000);
+  }
+  if (!p.get("code") && !p.get("error")) {
+    document.getElementById("text").textContent = "Diese Seite wird nur bei der Anmeldung gebraucht.";
+    document.getElementById("weiter").style.display = "none";
+    return;
+  }
+  window.location.replace(ziel);
+})();
+</script></body></html>
